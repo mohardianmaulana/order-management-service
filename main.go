@@ -5,6 +5,9 @@ import (
 	"net/http"
 	"order-management-service/controllers"
 	"order-management-service/databases"
+	"order-management-service/repositories"
+	"order-management-service/services"
+
 	// "order-management-service/models"
 	"order-management-service/routes"
 )
@@ -12,11 +15,22 @@ import (
 func main() {
 	databases.ConnectDatabase()
 
+	// Repository
+    userRepository := repositories.NewUserRepository(databases.DB)
+
+    // Service
+    userService := services.NewUserService(userRepository)
+
+    // Controller
+    userController := controllers.NewUserController(userService)
+
 	// Inisialisasi controller
-    userController := &controllers.UserController{}
+    productController := &controllers.ProductController{}
 
     // Inisialisasi routes
-    router := routes.SetupRoutes(userController)
+    router := routes.SetupRoutes(userController, productController)
+
+	log.Println("Server berjalan di port 8080")
 
     log.Fatal(http.ListenAndServe(":8080", router))
 

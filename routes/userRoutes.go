@@ -5,12 +5,15 @@ import (
 	"order-management-service/controllers"
 )
 
-func SetupRoutes(orderHandler *controllers.UserController) *http.ServeMux {
+func SetupRoutes(orderController *controllers.UserController, productController *controllers.ProductController,) *http.ServeMux {
 
     mux := http.NewServeMux()
 	
-    mux.HandleFunc("GET /users", orderHandler.GetUsers)
-    mux.HandleFunc("POST /users", orderHandler.CreateUser)
+    mux.HandleFunc("GET /users", orderController.GetUsers)
+    mux.HandleFunc("POST /users", orderController.CreateUser)
+
+    mux.HandleFunc("GET /products", productController.GetProducts)
+    mux.HandleFunc("POST /products", productController.CreateProduct)
 
     return mux
 }

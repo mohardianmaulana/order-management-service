@@ -18,17 +18,20 @@ func main() {
 	// Repository
     userRepository := repositories.NewUserRepository(databases.DB)
     productRepository := repositories.NewProductRepository(databases.DB)
+    orderRepository := repositories.NewOrderRepository(databases.DB)
 
     // Service
     userService := services.NewUserService(userRepository)
     productService := services.NewProductService(productRepository)
+    orderService := services.NewOrderService(orderRepository)
 
     // Controller
     userController := controllers.NewUserController(userService)
     productController := controllers.NewProductController(productService)
+    orderController := controllers.NewOrderController(orderService)
 
     // Inisialisasi routes
-    router := routes.SetupRoutes(userController, productController)
+    router := routes.SetupRoutes(userController, productController, orderController)
 
 	log.Println("Server berjalan di port 8080")
 

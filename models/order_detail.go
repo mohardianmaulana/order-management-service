@@ -11,5 +11,5 @@ type Order_detail struct {
 	Harga            int32  `json:"harga"`
 
 	Product Products `gorm:"foreignKey:Product_id;references:ID" json:"product"`
-	Order   Orders   `gorm:"foreignKey:Order_id;references:ID" json:"order"`
+	Order   Orders   `gorm:"foreignKey:Order_id;references:ID" json:"-"`
 }

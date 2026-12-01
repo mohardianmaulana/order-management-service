@@ -18,7 +18,6 @@ func NewUserController(user *services.UserService) *UserController {
     }
 }
 
-// GET /users
 func (u *UserController) GetUsers(w http.ResponseWriter, r *http.Request) {
     users, err := u.Service.GetUsers()
 
@@ -31,7 +30,6 @@ func (u *UserController) GetUsers(w http.ResponseWriter, r *http.Request) {
     json.NewEncoder(w).Encode(users)
 }
 
-// POST /users
 func (u *UserController) CreateUser(w http.ResponseWriter, r *http.Request) {
     var user models.Users
 

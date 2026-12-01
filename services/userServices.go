@@ -7,8 +7,8 @@ import (
 )
 
 type UserRepository interface {
-    FindAll() ([]models.Users, error)
-    Create(user *models.Users) error
+    FindAllUsers() ([]models.Users, error)
+    CreateUser(user *models.Users) error
 }
 
 type UserService struct {
@@ -21,16 +21,14 @@ func NewUserService(user UserRepository) *UserService {
     }
 }
 
-// Mengambil semua user
 func (u *UserService) GetUsers() ([]models.Users, error) {
-    return u.Repository.FindAll()
+    return u.Repository.FindAllUsers()
 }
 
-// Membuat user
 func (u *UserService) CreateUser(user *models.Users) error {
     if user.Nama == "" {
-        return errors.New("nama tidak boleh kosong")
+        return errors.New("Nama tidak boleh kosong")
     }
 
-    return u.Repository.Create(user)
+    return u.Repository.CreateUser(user)
 }

@@ -16,16 +16,14 @@ func NewUserRepository(db *gorm.DB) *UserRepository {
     }
 }
 
-// Mengambil semua user
-func (r *UserRepository) FindAll() ([]models.Users, error) {
+func (u *UserRepository) FindAllUsers() ([]models.Users, error) {
     var users []models.Users
 
-    err := r.DB.Find(&users).Error
+    err := u.DB.Find(&users).Error
 
     return users, err
 }
 
-// Menyimpan user
-func (r *UserRepository) Create(user *models.Users) error {
-    return r.DB.Create(user).Error
+func (u *UserRepository) CreateUser(user *models.Users) error {
+    return u.DB.Create(user).Error
 }

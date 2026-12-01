@@ -17,15 +17,15 @@ func main() {
 
 	// Repository
     userRepository := repositories.NewUserRepository(databases.DB)
+    productRepository := repositories.NewProductRepository(databases.DB)
 
     // Service
     userService := services.NewUserService(userRepository)
+    productService := services.NewProductService(productRepository)
 
     // Controller
     userController := controllers.NewUserController(userService)
-
-	// Inisialisasi controller
-    productController := &controllers.ProductController{}
+    productController := controllers.NewProductController(productService)
 
     // Inisialisasi routes
     router := routes.SetupRoutes(userController, productController)

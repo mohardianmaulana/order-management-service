@@ -27,7 +27,7 @@ func (u *UserController) GetUsers(w http.ResponseWriter, r *http.Request) {
     }
 
     w.Header().Set("Content-Type", "application/json")
-    json.NewEncoder(w).Encode(users)
+    json.NewEncoder(w).Encode(users) // mengubah data users menjadi JSON
 }
 
 func (u *UserController) CreateUser(w http.ResponseWriter, r *http.Request) {

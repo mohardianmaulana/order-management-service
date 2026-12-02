@@ -37,6 +37,7 @@ func main() {
 
     log.Fatal(http.ListenAndServe(":8080", router))
 
+	// Uncomment bagian ini untuk migrate tabel
 	// err := databases.DB.AutoMigrate(
 	// 	&models.Users{},
 	// 	&models.Products{},

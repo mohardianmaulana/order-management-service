@@ -41,7 +41,5 @@ func (p *productRepository) CreateProduct(product *models.Products) error {
 }
 
 func (p *productRepository) UpdateProduct(id uint, product *models.Products) error {
-    return p.DB.Model(&models.Products{}).
-        Where("id = ?", id).
-        Updates(product).Error
+    return p.DB.Model(&models.Products{}).Where("id = ?", id).Updates(product).Error
 }

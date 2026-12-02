@@ -6,7 +6,7 @@ import (
     "order-management-service/models"
 )
 
-type UserRepository interface {
+type UserRepository interface { // menggunakan interface, karena service tidak perlu mengetahui bagaimana repository mengambil atau menyimpan data ke database
     FindAllUsers() ([]models.Users, error)
     CreateUser(user *models.Users) error
 }

@@ -10,7 +10,7 @@ type UserRepository struct {
 	DB *gorm.DB
 }
 
-func NewUserRepository(db *gorm.DB) *UserRepository {
+func NewUserRepository(db *gorm.DB) *UserRepository { // membuat constructor
     return &UserRepository{
         DB: db,
     }
